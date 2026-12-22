@@ -1,0 +1,25 @@
+{
+ "bertopic": {
+  "topics": 81,
+  "diversity_top10": 0.878,
+  "npmi_top10": -0.131
+ },
+ "bertopic_keyword_pairs": {
+  "pairs": 3645,
+  "never_cooccur": 1320,
+  "never_cooccur_pct": 36.2,
+  "of_which_cross_language": 449,
+  "cross_language_pct": 34.0,
+  "mean_npmi_cooccurring_pairs": 0.362
+ },
+ "lda": {
+  "topics": 81,
+  "diversity_top10": 0.754,
+  "npmi_top10": 0.113,
+  "examples": [
+   "water, area, land, areas, index",
+   "19, covid, covid 19, pandemic, ikan",
+   "sistem, pengujian, informasi, pengembangan, sistem informasi"
+  ]
+ }
+}

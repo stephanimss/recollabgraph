@@ -1,0 +1,411 @@
+{
+ "summary": {
+  "pairs": 12,
+  "levels": {
+   "direct": 10,
+   "bridge": 2
+  },
+  "codes_cited_total": 116,
+  "codes_cited_median": 10.0,
+  "unknown_codes": 0,
+  "answers_citing_a_publication": 12,
+  "answers_flagged_no_citation": 0,
+  "answers_without_any_code": 0,
+  "input_tokens_range": [
+   1442,
+   3550
+  ],
+  "seconds_range": [
+   1.2,
+   4.2
+  ]
+ },
+ "model_temperature": 0.4,
+ "prompt": "Suggest 3 collaboration ideas",
+ "pairs": [
+  {
+   "pair": [
+    "UB-15",
+    "BRIN-05"
+   ],
+   "level": "direct",
+   "codes_cited": 6,
+   "publication_codes": 2,
+   "code_types": {
+    "P": 2,
+    "T": 2,
+    "R": 2
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 1534,
+   "abstract_chars": 800,
+   "seconds": 4.2,
+   "answer": "- **Co-design a mental-health education platform for university students**  \n  - Combine R1’s expertise in user-experience design for mental-health apps ([P1]) with R2’s AI-driven depression detection methods ([P2]).  \n  - Use the shared **learning-management / educational process** topic (T2) to embed adaptive AI-based assessments that personalize content and flag at-risk users.  \n  - Lead: R1 (UX & usability testing) + R2 (AI model integration).  \n\n- **AI-enhanced social-media monitoring for early-stage mental-illness detection**  \n  - Leverage the common **language-processing** interest (T3) and R2’s work on text classification/feature extraction.  \n  - Build a pipeline that scrapes Twitter data (R1’s experience with social-media datasets) and applies R2’s NLP models to identify anxiety or depression signals among students.  \n  - Lead: R2 (model development) + R1 (data collection & UX of alert dashboard).  \n\n- **Joint longitudinal study on the impact of AI-supported interventions on student well-being**  \n  - Use the overlapping **educational process** topic (T2) to design a controlled trial where the AI-powered tool (from idea 1) is deployed in a campus LMS.  \n  - Measure outcomes such as usability scores (R1’s focus) and clinical improvement metrics (R2’s AI-based assessments).  \n  - Lead: R1 (study design & usability evaluation) + R2 (statistical analysis & AI validation).",
+   "codes_any_format": [
+    "P1",
+    "P2",
+    "R1",
+    "R2",
+    "T2",
+    "T3"
+   ]
+  },
+  {
+   "pair": [
+    "UB-15",
+    "BRIN-35"
+   ],
+   "level": "direct",
+   "codes_cited": 10,
+   "publication_codes": 7,
+   "code_types": {
+    "P": 7,
+    "T": 3
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 3440,
+   "abstract_chars": 800,
+   "seconds": 1.3,
+   "answer": "- **Pengembangan platform e-learning adaptif berbasis UX**  \n  - Gabungkan keahlian R1 dalam desain user-experience (P1, P3, P5) dengan riset R2 tentang sistem pembelajaran adaptif (P2).  \n  - Fokus pada modul interaktif untuk jurusan teknik komputer (topik *e-learning berbasis* - T2) yang menyesuaikan jalur belajar siswa secara real-time.  \n  - R1 dapat memimpin fase prototyping & usability testing, R2 mengelola arsitektur adaptif & backend (Extreme Programming).  \n\n- **Aplikasi mobile informasi kesehatan dengan integrasi GIS**  \n  - Kombinasikan pengalaman R1 merancang UX COVID-19 (P3) dengan keahlian R2 pada pemetaan berbasis Google Maps & SIG (P4, P8).  \n  - Hasilnya: aplikasi yang menampilkan data kasus COVID-19 secara spasial, dilengkapi dengan antarmuka yang mudah dipahami (topik *daerah, kota semarang* - T4).  \n  - R1 mengurus desain human-centered, R2 mengembangkan modul peta interaktif & analisis spasial.  \n\n- **Sistem manajemen informasi untuk pariwisata berkelanjutan**  \n  - Manfaatkan topik pariwisata yang dimiliki bersama (T1) serta pengalaman R1 dalam evaluasi usability (P7) dan R2 dalam sistem informasi geografis (P8).  \n  - Buat portal web/mobile yang mengumpulkan data destinasi, ulasan, dan analisis ruang-waktu (GIS) untuk membantu pengelola wisata daerah (topik *daerah, land* - T4).  \n  - R1 memimpin uji kegunaan & desain UI, R2 menangani integrasi data spasial & backend manajemen.",
+   "codes_any_format": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P8",
+    "R1",
+    "R2",
+    "T1",
+    "T2",
+    "T4"
+   ]
+  },
+  {
+   "pair": [
+    "UB-15",
+    "BRIN-54"
+   ],
+   "level": "direct",
+   "codes_cited": 13,
+   "publication_codes": 5,
+   "code_types": {
+    "P": 5,
+    "T": 6,
+    "R": 2
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 3290,
+   "abstract_chars": 800,
+   "seconds": 1.4,
+   "answer": "- **Joint “Smart-Agriculture + Spatial-Analytics” platform**  \n  *Combine R1’s expertise in mobile-app deployment for farmer outreach (e.g., “Teman Tani Pintar” [P3]) with R2’s machine-learning land-use modeling (Random Forest/SVM on satellite data [P4]).*  \n  - Target: real-time crop-health monitoring and decision support for smallholders in Malang & Indramayu.  \n  - Leverage shared **agriculture** topic [T1] (3 pubs each) and the existing overlap in **smart-city / mobile-app** work [T3].  \n  - R1 (PTI, UB) leads UI/UX and field trials; R2 (PRSDI, BRIN) supplies spatial data pipelines and ML models.  \n\n- **Geodatabase-enabled “Digital Extension” for tourism-linked farms**  \n  *Integrate R1’s experience in collaborative learning platforms (concept-map system [P1]) with R2’s geodatabase design for regional planning (Pandeglang [P2]).*  \n  - Build an open-source geodatabase that maps agro-tourism sites, linking farmer-produced goods (e.g., coffee [T6]) with visitor information.  \n  - Uses the shared **tourism** topic [T2] (R1 13 pubs, R2 1 pub) and R2’s land-planning knowledge [T4].  \n  - R1 handles the collaborative learning interface; R2 provides the spatial schema and integration with GIS tools.  \n\n- **COVID-19 + Disaster-Resilient Community Services**  \n  *Merge R1’s work on digital health-service evaluation (e.g., pandemic-related studies [T5]) with R2’s focus on natural-disaster modeling (earthquake, flood [topics only R2]).*  \n  - Develop a mobile app that alerts rural communities about health risks and imminent natural hazards, using R2’s hazard-mapping algorithms (e.g., landslide plugin [P8]) and R1’s UX/Usability testing.  \n  - Shared **smart-city / public service** interest [T3] provides a common ground.  \n  - R1 leads user-centric design and pilot testing; R2 supplies risk-assessment models and data integration.",
+   "codes_any_format": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P8",
+    "R1",
+    "R2",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+   ]
+  },
+  {
+   "pair": [
+    "UB-26",
+    "BRIN-29"
+   ],
+   "level": "direct",
+   "codes_cited": 15,
+   "publication_codes": 9,
+   "code_types": {
+    "P": 9,
+    "T": 5,
+    "R": 1
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 3435,
+   "abstract_chars": 800,
+   "seconds": 1.2,
+   "answer": "- **Joint AI-driven coffee-quality platform**  \n  - Combine R1’s expertise in expert-system modeling for coffee-plant disease (e.g., AHP-SAW, Naïve Bayes) [​P1, P3] with R2’s recent CNN-based image-processing for roasted-coffee level classification [P2].  \n  - Build an end-to-end mobile app (leveraging R2’s App Inventor/Teachable-Machine work [P4]) that first diagnoses field-level coffee diseases and then, after harvest, automatically assesses roast level from images.  \n  - Target topics: coffee [T1], convolutional neural networks [T4], software development [T5].\n\n- **Integrated disease-prediction & public-health monitoring**  \n  - Use R1’s extensive work on infectious-disease modeling (e.g., HIV statistical prediction [P8]; many publications on disease topics [T2]) together with R2’s experience comparing supervised classifiers for image-based recognition [P10].  \n  - Develop a hybrid framework that fuses epidemiological time-series models with machine-learning classifiers to predict outbreaks of plant-related zoonoses (e.g., coffee-farm workers’ health) and monitor them via mobile/vision tools.  \n  - Shared themes: disease modeling [T2], machine-learning classification [T4].\n\n- **Smart agriculture decision support system**  \n  - Merge R1’s agricultural-focused expert systems for coffee disease detection [P5] and peanut-plant disease classification [P7] with R2’s systematic review of coffee-roasting detection techniques [P6] to create a unified decision-support dashboard for farmers.  \n  - The system would provide real-time alerts on plant health, suggest optimal harvest/roasting schedules, and integrate weather-forecast data (R2’s minor work on rainfall forecasting) to improve yield.  \n  - Core topics: agriculture [T3], coffee [T1], software [T5].",
+   "codes_any_format": [
+    "P1",
+    "P10",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "R1",
+    "R2",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ]
+  },
+  {
+   "pair": [
+    "UB-04",
+    "BRIN-03"
+   ],
+   "level": "direct",
+   "codes_cited": 11,
+   "publication_codes": 4,
+   "code_types": {
+    "P": 4,
+    "T": 5,
+    "R": 2
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 2213,
+   "abstract_chars": 800,
+   "seconds": 1.3,
+   "answer": "- **Integrated fisheries-information platform**  \n  - Combine R1’s expertise on artificial-reef deployment and fish-community monitoring ([P1]) with R2’s work on expert-driven maritime information services ([P2]).  \n  - Build a web-GIS portal (leveraging the shared **land-cover / Google-Earth** topic [T1]) that delivers real-time water-quality data, reef-performance metrics, and market information for coastal fishers.  \n  - Lead researchers: **UB-04 (R1)** and **BRIN-03 (R2)**.\n\n- **Human-centered VR training for sustainable aquaculture**  \n  - Merge R1’s human-centered design of COVID-19 apps ([P3]) with R2’s VR pandemic solutions ([P4]) and their common **user-experience** topic [T2].  \n  - Develop immersive VR modules that teach fishers how to install and maintain artificial reefs, interpret ecological indicators, and adopt best-practice fishing techniques.  \n  - Lead researchers: **UB-04 (R1)** and **BRIN-03 (R2)**.\n\n- **Cross-disciplinary e-government service for marine communities**  \n  - Link R1’s work on e-government services ([T6]) with R2’s experience in maritime information collaboration ([P2]) and their shared **agriculture/fisheries** topics [T3] & [T4].  \n  - Design a mobile-friendly portal that integrates fisheries licensing, subsidy applications, and disaster-response alerts (e.g., for sea-intrusion), using the shared **user-experience** knowledge base.  \n  - Lead researchers: **UB-04 (R1)** and **BRIN-03 (R2)**.",
+   "codes_any_format": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "R1",
+    "R2",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T6"
+   ]
+  },
+  {
+   "pair": [
+    "UB-08",
+    "BRIN-06"
+   ],
+   "level": "bridge",
+   "codes_cited": 5,
+   "publication_codes": 2,
+   "code_types": {
+    "P": 2,
+    "R": 2,
+    "T": 1
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 1442,
+   "abstract_chars": 800,
+   "seconds": 1.4,
+   "answer": "- **Evaluasi Kualitas Layanan E-Government Berbasis UX**  \n  *Idea*: Combine R1’s UX-focused e-government satisfaction model (P1) with R2’s recent internet-service governance assessment (P2) to create a joint framework that evaluates both technical performance and user experience of digital public services in West Lombok.  \n  *Researchers*: UB-08 (R1) - expertise in IS-Success & UX; BRIN-06 (R2) - expertise in ICT governance and field data.  \n  *Evidence*: Bridge between R1 and R2 via moderate-similar publications (0.41) and shared e-government topics [T1] [ P1 ↔ P2 ].\n\n- **Hybrid Survey-Twitter Monitoring for Public Service Feedback**  \n  *Idea*: Extend R2’s work on Twitter data analysis (biodiversity, social twit) to monitor real-time citizen sentiment on e-government services evaluated by R1’s satisfaction survey, producing a mixed-methods dashboard for policymakers.  \n  *Researchers*: BRIN-06 (R2) - Twitter analytics; UB-08 (R1) - survey design & usability metrics.  \n  *Evidence*: Both researchers have publications on e-government (R1: layanan e-government; R2: internet service governance) and a bridge via 5 intermediary scholars, indicating feasible interdisciplinary linkage.\n\n- **Pilot Usability Lab for Tourism-Related E-Services**  \n  *Idea*: Leverage R1’s experience with tourism-related usability studies and R2’s ICT governance insights to prototype and test an e-service portal for West Lombok’s tourism sector, addressing both technical infrastructure and user-centered design.  \n  *Researchers*: UB-08 (R1) - tourism usability; BRIN-06 (R2) - ICT governance in regional contexts.  \n  *Evidence*: Shared e-government topics [T1] and moderate similarity between their key publications suggest a bridge for a sector-specific application.",
+   "codes_any_format": [
+    "P1",
+    "P2",
+    "R1",
+    "R2",
+    "T1"
+   ]
+  },
+  {
+   "pair": [
+    "UB-22",
+    "BRIN-10"
+   ],
+   "level": "direct",
+   "codes_cited": 12,
+   "publication_codes": 9,
+   "code_types": {
+    "P": 9,
+    "T": 3
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 3550,
+   "abstract_chars": 800,
+   "seconds": 1.3,
+   "answer": "- **Joint AR-based employee-tracking & attendance platform**  \n  - Combine R1’s AR-enabled tracking system ([P1]) with R2’s Kotlin-based online-attendance app ([P2]) to create a cross-platform solution that records real-time location and validates presence via AR markers.  \n  - Leverage their shared expertise in **usability evaluation** (T1) and **augmented reality** (P9 ↔ P10) to ensure high user acceptance.  \n  - Lead: R1 (SI, UB) for AR integration; R2 (PRSDI, BRIN) for Kotlin/Android development and evaluation.\n\n- **Enterprise-architecture & UI/UX redesign for public e-government services**  \n  - Merge R2’s enterprise-architecture case study using TOGAF ([P4]) with R1’s user-centered design experience on web portals ([P5]) and UI/UX design thinking ([P6]) to revamp services such as the SIGNAL e-Samsat system ([P8]).  \n  - Focus on aligning business processes (T4) with improved usability (T1) and performance metrics (PIECES framework).  \n  - Lead: R2 for architecture mapping; R1 for UI/UX prototyping and usability testing.\n\n- **Usability-driven evaluation framework for mobile marketplaces**  \n  - Build on R1’s OLX user-experience study ([P7]) and R2’s performance evaluation of a public service app ([P8]) to develop a standardized usability-performance assessment toolkit for Indonesian mobile apps (e-commerce, e-government, education).  \n  - Incorporate shared topics **user experience** (T3) and **usability** (T1) to produce guidelines, SUS questionnaires, and automated testing scripts.  \n  - Lead: R1 for usability testing methods; R2 for performance measurement and data analytics.",
+   "codes_any_format": [
+    "P1",
+    "P10",
+    "P2",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "R1",
+    "R2",
+    "T1",
+    "T3",
+    "T4"
+   ]
+  },
+  {
+   "pair": [
+    "UB-25",
+    "BRIN-39"
+   ],
+   "level": "direct",
+   "codes_cited": 7,
+   "publication_codes": 2,
+   "code_types": {
+    "T": 4,
+    "P": 2,
+    "R": 1
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 1536,
+   "abstract_chars": 800,
+   "seconds": 1.2,
+   "answer": "- **Joint e-government sentiment dashboard** - Combine R1’s expertise in web-crawling & e-government services (T1) with R2’s work on opinion QA-pair generation from Twitter (P2) to build a real-time dashboard that extracts public sentiment on government digital services from Twitter. R1 can handle the crawling & integration of e-government portals, while R2 provides the NLP pipeline for QA-pair creation and sentiment tagging. *Evidence*: shared e-government topic (T1) and moderate similarity between their publications on Twitter data (P1 ↔ P2) [​T1][​P1][​P2].\n\n- **Fisheries market intelligence platform** - Leverage R1’s fisheries-focused web-crawling study (P1, T3) together with R2’s Twitter-based opinion mining (P2, T4) to develop a platform that monitors Twitter discussions about fishery products, extracts key opinions, and predicts market trends for UMKM fishery sellers. R1 supplies the domain-specific crawling and data preprocessing; R2 contributes the opinion-QA generation and neural-network-based sentiment analysis. *Evidence*: overlapping fisheries topic (T3) and shared Twitter data expertise (T4) [​T3][​T4][​P1][​P2].\n\n- **E-commerce quality-assessment toolkit** - Create a toolkit that evaluates e-commerce website quality (R1’s strong background in website quality, T2) using automated QA-pair generation from user reviews on social media (R2’s expertise in opinion mining, P2). The system would crawl e-commerce sites, collect user comments from Twitter, generate QA pairs, and score usability & trustworthiness. *Evidence*: common e-commerce topic (T2) and complementary methods on Twitter data (P1 ↔ P2) [​T2][​P1][​P2].",
+   "codes_any_format": [
+    "P1",
+    "P2",
+    "R1",
+    "R2",
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ]
+  },
+  {
+   "pair": [
+    "UB-32",
+    "BRIN-43"
+   ],
+   "level": "bridge",
+   "codes_cited": 8,
+   "publication_codes": 6,
+   "code_types": {
+    "P": 6,
+    "R": 2
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 3201,
+   "abstract_chars": 800,
+   "seconds": 1.5,
+   "answer": "- **Joint pilot on AI-assisted public service dashboards**  \n  *Idea*: Combine R1’s expertise in IT governance (COBIT-based audits of municipal ICT resources) [​P1] with R2’s work on human-AI mechanisms for citizen-science platforms [P2] to build a prototype dashboard for local government agencies that visualises real-time service-quality metrics and integrates AI-driven data-quality checks.  \n  *Who*: UB-32 (R1) leads the governance framework; BRIN-43 (R2) designs the AI layer; bridge researchers UB-31 (PTI) and BRIN-14 (PRSDI) support integration and field testing.  \n\n- **Predictive analytics for e-commerce service quality using soft-information**  \n  *Idea*: Extend R1’s study on e-commerce service quality [P3] by applying R2’s sentiment-analysis and SVR modelling of soft economic news [P4] to predict customer satisfaction trends for regional online retailers.  \n  *Who*: UB-32 (R1) provides the service-quality measurement model; Rahardito (R2) supplies the sentiment-analysis pipeline; UB-38 (SI) assists with data collection from local e-commerce sites.  \n\n- **Digital-marketing capacity building for rural MSMEs with AI-enhanced evaluation**  \n  *Idea*: Merge R1’s website-quality assessment methods (ISO/IEC 25010) [P7] with R2’s AI-driven evaluation techniques (deep-learning model selection in citizen-science platforms) [P2] to create an AI-supported training program for MSMEs in Trenggalek (see [P5]) that continuously monitors and improves their digital-marketing sites.  \n  *Who*: UB-32 (R1) designs the quality-assessment rubric; Rahardito (R2) adapts the AI model-selection workflow; bridge researcher BRIN-14 (PRSDI) coordinates the field workshops.",
+   "codes_any_format": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "pair": [
+    "UB-38",
+    "BRIN-05"
+   ],
+   "level": "direct",
+   "codes_cited": 9,
+   "publication_codes": 4,
+   "code_types": {
+    "R": 2,
+    "P": 4,
+    "T": 3
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 2792,
+   "abstract_chars": 800,
+   "seconds": 1.3,
+   "answer": "- **Joint sentiment-analysis platform for biodiversity & education on social media**  \n  *Combine R1’s expertise on student learning behavior in social media (Uses & Gratifications) with R2’s RDF-based sentiment annotation of Indonesian tweets.*  \n  - Build a pipeline that extracts tweets about biodiversity (R2’s dataset [P6]) and tags them with sentiment and educational relevance (R1’s U-G framework [P1]).  \n  - Researchers: **UB-38 (R1)** for learning-needs modeling, **BRIN-05 (R2)** for semantic annotation and RDF schema.  \n  - Shared topics: biodiversity, social-media data [T1] → strong direct overlap.\n\n- **Feature-selection & semi-supervised NLP for low-resource Indonesian languages**  \n  *Leverage R1’s work on independent feature selection for decision trees [P3] together with R2’s semi-supervised POS tagging for Bugis [P4].*  \n  - Develop a generic framework that first selects relevant-independent features (Chi-square, ANOVA) and then feeds them into a semi-supervised RNN for POS tagging or text classification in other under-researched languages (e.g., local dialects).  \n  - Researchers: **R1** for feature-selection methodology, **R2** for semi-supervised NLP pipelines.  \n  - Shared topics: artificial intelligence [T2]; direct link via methodological similarity.\n\n- **Smart agricultural outreach via social-media analytics**  \n  *Integrate R1’s agricultural-topic publications [T4] with R2’s Twitter sentiment mining on biodiversity [P6] to create a decision-support dashboard for farmers.*  \n  - Collect tweets mentioning crops, pest alerts, or policy impacts; apply sentiment and topic modeling to provide real-time guidance for sustainable farming practices.  \n  - Researchers: **R1** (agriculture domain knowledge), **R2** (Twitter data handling and sentiment analysis).  \n  - Shared topics: agriculture & biodiversity [T4] + [T1] → direct interdisciplinary bridge.",
+   "codes_any_format": [
+    "P1",
+    "P3",
+    "P4",
+    "P6",
+    "R1",
+    "R2",
+    "T1",
+    "T2",
+    "T4"
+   ]
+  },
+  {
+   "pair": [
+    "UB-19",
+    "BRIN-08"
+   ],
+   "level": "direct",
+   "codes_cited": 10,
+   "publication_codes": 4,
+   "code_types": {
+    "P": 4,
+    "R": 2,
+    "T": 4
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 2175,
+   "abstract_chars": 800,
+   "seconds": 1.6,
+   "answer": "- **Joint study on climate-change impacts and halal-food perception**  \n  *Idea*: Combine R1’s expertise on climate-related food security ([P1]) with R2’s text-mining of halal concerns in Korean food ([P2]) to examine how climate-induced changes in agricultural production affect Indonesian consumers’ halal perceptions and purchasing behavior.  \n  *Researchers*: Khalid Rahman (R1) - food security, climate impact; BRIN-08 (R2) - social-media text mining, halal domain.  \n  *Shared topics*: digital/social media analysis (T4) and food-related issues (T3) provide a common methodological base.  \n\n- **Curriculum design for Society 5.0 language education using social-media data**  \n  *Idea*: Use R2’s optimized tweet-preprocessing pipeline ([P4]) to collect and clean large-scale Indonesian-language social-media corpora, then R1 applies the findings to evaluate curriculum readiness for digital literacy in Society 5.0 ([P3]).  \n  *Researchers*: R1 - curriculum analysis, digital literacy; R2 - advanced preprocessing, Twitter data.  \n  *Shared topics*: data-driven learning behavior (T1) and digital/social media (T4) support the collaboration.  \n\n- **Usability evaluation of an educational app for halal-aware nutrition learning**  \n  *Idea*: Develop a mobile app that teaches nutrition and food-security concepts (from R1’s climate-food research) while integrating halal-status information (from R2’s halal-tweet analysis). Conduct a joint usability study leveraging both researchers’ experience in usability evaluation (T5).  \n  *Researchers*: R1 - usability evaluation, nutrition education; R2 - halal data mining, user-behavior analytics.  \n  *Shared topics*: usability (T5) and social-media-driven insights (T4) create a direct overlap for joint testing.",
+   "codes_any_format": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "R1",
+    "R2",
+    "T1",
+    "T3",
+    "T4",
+    "T5"
+   ]
+  },
+  {
+   "pair": [
+    "UB-33",
+    "BRIN-29"
+   ],
+   "level": "direct",
+   "codes_cited": 10,
+   "publication_codes": 6,
+   "code_types": {
+    "P": 6,
+    "T": 3,
+    "R": 1
+   },
+   "unknown_codes": [],
+   "no_citation": false,
+   "input_tokens": 3440,
+   "abstract_chars": 800,
+   "seconds": 1.3,
+   "answer": "- **Joint predictive-health platform for endemic diseases**  \n  Combine R1’s expertise in modified-K-Nearest-Neighbor diagnosis of heart disease [P1] with R2’s statistical modeling of HIV spread [P2] to build a unified early-warning system for cardiovascular and infectious diseases in Indonesia. The platform can integrate clinical records (e.g., SIRS data) and national health insurance datasets (BPJS) and apply hybrid ML-statistical pipelines. Researchers R1 and R2 should co-lead; support from their respective institutions (TI-UB and PRSDI-BRIN) will provide data access and computational resources.  \n\n- **Smart phenotyping for agricultural commodities**  \n  Leverage R1’s template-matching mango-type detector [P3] and R2’s field-deployable chili-variety phenotyping system [P4] to create a generalized mobile-app framework for rapid identification of high-value crops (mango, chili, coffee [T3]). The joint project can extend the leaf-morphology signature approach to fruit-image templates, enabling farmers to certify produce quality on-site. R1 (image-processing) and R2 (field deployment) should collaborate, with pilot trials in Banyuwangi (coffee) and other agricultural zones.  \n\n- **Sentiment-driven food-security analytics**  \n  Merge R1’s CNN-based traditional-food image classification [P5] with R2’s Twitter-sentiment analysis on halal food [P6] to build a multimodal dashboard that monitors public perception, consumption trends, and nutritional health indicators. The system would ingest food-photo uploads and social-media text to detect emerging dietary risks (e.g., diabetes [topic R1]) and guide policy for halal-certified products. Collaboration between R1 (computer-vision) and R2 (social-media mining) is essential, supported by shared topics [T4] and [T5].",
+   "codes_any_format": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "R1",
+    "R2",
+    "T3",
+    "T4",
+    "T5"
+   ]
+  }
+ ]
+}

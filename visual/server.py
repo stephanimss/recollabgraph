@@ -956,7 +956,7 @@ if __name__ == "__main__":
             print(f"  lsof -nP -iTCP:{PORT} -sTCP:LISTEN")
             raise SystemExit(1)
         raise
-    print(f"Graf SRE  ->  http://localhost:{PORT}/sre.html  (mendengarkan {HOST_SERVER})")
+    print(f"ReCollabGraph  ->  http://localhost:{PORT}/sre.html  (mendengarkan {HOST_SERVER})")
     print(f"  ArcadeDB: {ARCADEDB_HOST} / {ARCADEDB_DB}")
     print(f"  {len(VIEW)} view tersimpan · {len(WARNA)} warna kategori")
     print("  Ctrl+C untuk berhenti")

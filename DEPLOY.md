@@ -1,12 +1,12 @@
-# Pemasangan SRE di server
+# Pemasangan ReCollabGraph di server
 
-Dokumen ini menjelaskan pemasangan server SRE yang terhubung ke ArcadeDB
+Dokumen ini menjelaskan pemasangan server ReCollabGraph yang terhubung ke ArcadeDB
 jarak jauh. Uraian sistem ada di [README.md](README.md).
 
 ## 1. Prasyarat
 
 - Python 3.10 atau lebih baru (diuji dengan 3.13).
-- ArcadeDB yang berisi graf SRE, beserta akun dengan hak baca.
+- ArcadeDB yang berisi graf ReCollabGraph, beserta akun dengan hak baca.
 - Kunci API model bahasa dari salah satu penyedia: Groq, OpenAI, xAI,
   OpenRouter, Cerebras, atau layanan lain yang berformat OpenAI.
   Tanpa kunci, graf, view, pencarian, dan perbandingan tetap berfungsi;

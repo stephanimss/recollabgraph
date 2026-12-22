@@ -1,0 +1,14 @@
+# Pipeline pembangun graf (pipeline/) dan evaluasi (evaluation/).
+# Versi persis yang dipakai untuk graf dan angka di makalah
+# (Python 3.13.5, Apple M1 8 GB, ArcadeDB 26.8.1).
+-r requirements_server.txt
+bertopic==0.17.4
+sentence-transformers==5.7.0
+transformers==5.14.1
+torch==2.13.0
+umap-learn==0.5.12
+hdbscan==0.8.44
+scikit-learn==1.9.0
+numpy==2.5.1
+pandas==3.0.5
+openpyxl==3.1.5

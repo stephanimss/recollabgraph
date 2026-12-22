@@ -1,6 +1,7 @@
-# SRE — Smart Research Environment
+# ReCollabGraph
 
-SRE adalah graf pengetahuan penelitian untuk pusat riset PRSDI (BRIN) dan tiga
+ReCollabGraph (sebelumnya SRE, Smart Research Environment) adalah graf
+pengetahuan penelitian untuk pusat riset PRSDI (BRIN) dan tiga
 program studi Universitas Brawijaya (PTI, SI, TI). Sistem ini memiliki dua
 fungsi inti:
 
@@ -9,9 +10,18 @@ fungsi inti:
 2. **Pemadanan profil (*match profiling*)**: menemukan peneliti yang berbagi
    bidang, termasuk pasangan yang belum pernah menulis bersama.
 
-Repositori ini memuat komponen yang diperlukan untuk menjalankan sistem
-(server, antarmuka web, dan asisten model bahasa). Graf disimpan di ArcadeDB
-yang alamatnya ditentukan melalui berkas `.env`.
+Antarmukanya menyediakan tiga fitur, digunakan berurutan:
+
+1. **ReCollabGraph-Compare**: membandingkan 2–3 peneliti, 2–3 publikasi, atau
+   dua organisasi dan menampilkan bukti dari graf.
+2. **ReCollabGraph-Brainstorm**: percakapan dengan model bahasa di atas bukti
+   perbandingan itu; setiap gagasan wajib mengutip kode bukti.
+3. **ReCollabGraph-Query**: pertanyaan bahasa alami yang diterjemahkan menjadi
+   Cypher, dengan kueri selalu ditampilkan.
+
+Repositori ini memuat server dan antarmuka web, pipeline pembangun lapisan
+turunan graf, serta skrip evaluasi yang mereproduksi angka di makalah. Graf
+disimpan di ArcadeDB yang alamatnya ditentukan melalui berkas `.env`.
 
 ## 1. Data
 
@@ -74,9 +84,12 @@ berbahasa Indonesia dan Inggris. Reduksi dimensi memakai UMAP (15 tetangga,
 5 dimensi, `random_state` 42), pengelompokan memakai HDBSCAN (ukuran topik
 minimum 15), dan label topik dibentuk dengan c-TF-IDF serta KeyBERTInspired.
 
-Setiap topik dipetakan ke kategori ASJC berdasarkan kemiripan kosinus antara
-vektor kata kunci topik dan vektor deskripsi kategori. Skor pemetaan disimpan
-pada relasi `TERMASUK_DALAM` dan ditampilkan di antarmuka.
+Setiap topik dipetakan ke satu dari 26 kategori induk ASJC berdasarkan
+kemiripan kosinus antara vektor kata kunci topik dan vektor nama serta
+deskripsi kategori; 23 pemetaan yang jelas keliru dikoreksi manual. Topik lalu
+dipetakan ke subkategori ASJC 4-digit yang berada di bawah kategori induknya.
+Skor pemetaan disimpan pada relasi `TERMASUK_DALAM` dan ditampilkan di
+antarmuka.
 
 ### 4.2 Lapisan turunan
 
@@ -117,7 +130,7 @@ Skor peneliti perantara antara himpunan topik *A* dan *C* adalah
 
 ### 4.5 Asisten model bahasa
 
-**Tanya-graf.** Pertanyaan diterjemahkan menjadi Cypher oleh model bahasa.
+**ReCollabGraph-Query.** Pertanyaan diterjemahkan menjadi Cypher oleh model bahasa.
 Prompt disusun dari skema yang dibaca dari basis data, makna setiap relasi,
 dan contoh kueri yang telah diuji. Kueri diperiksa oleh tiga penjaga:
 
@@ -130,9 +143,10 @@ dan contoh kueri yang telah diuji. Kueri diperiksa oleh tiga penjaga:
 Kueri Cypher selalu ditampilkan. Peringkat dihitung oleh program, dan abstrak
 tidak dikirim ke model.
 
-**Brainstorm.** Percakapan beberapa giliran di atas bukti perbandingan yang
+**ReCollabGraph-Brainstorm.** Percakapan beberapa giliran di atas bukti perbandingan yang
 dihitung program. Setiap peneliti, publikasi, dan topik dalam bukti diberi kode
-`[R1]`, `[P1]`, `[T1]`, dan model wajib mengutipnya. Maksimal delapan abstrak
+`[R1]`, `[P1]`, `[T1]`, dan model wajib mengutipnya. Kode dalam kurung siku,
+kurung biasa, atau kurung lebar dikenali; kode yang tidak ada di bukti ditandai. Maksimal delapan abstrak
 yang dipilih oleh graf dikirim ke model. Sesi disimpan di memori server
 (maksimal 50 sesi, kedaluwarsa setelah 2 jam).
 
@@ -153,14 +167,18 @@ yang dipilih oleh graf dikirim ke model. Sesi disimpan di memori server
 | `scripts/lib/llm.py` | pemanggil model bahasa |
 | `scripts/uji_paket_ab.py`, `scripts/uji_endpoint_brainstorm.py` | uji endpoint |
 | `data/vektor_abstrak.npy`, `.json` | vektor abstrak dan indeksnya |
+| `data/topik.csv`, `data/topik_publikasi.csv` | 81 topik yang dipakai makalah (kata kunci, pemetaan ASJC) dan topik setiap publikasi |
+| `pipeline/` | pembangun lapisan topik, ASJC, relasi turunan, dan vektor abstrak (bagian 8) |
+| `evaluation/` | skrip dan hasil yang mereproduksi angka di makalah (bagian 9) |
 
-Pipeline pembangun graf (penarikan data, BERTopic, pemetaan ASJC, dan lapisan
-turunan) tidak termasuk repositori ini.
+Penarikan data mentah dan pembersihan identitas peneliti tidak termasuk
+repositori ini karena memuat data pribadi; pipeline dimulai dari graf yang
+sudah berisi peneliti, publikasi, dan kepenulisan.
 
 ## 6. Instalasi
 
-Prasyarat: Python 3.10 atau lebih baru dan akses ke ArcadeDB yang berisi graf
-SRE.
+Prasyarat: Python 3.10 atau lebih baru (diuji pada 3.13.5) dan akses ke
+ArcadeDB yang berisi graf.
 
 ```bash
 git clone https://github.com/stephanimss/sre.git
@@ -194,15 +212,57 @@ cd visual
 Halaman tersedia di `http://<host>:<port>/sre.html`. Antarmuka terdiri atas
 tiga panel:
 
-- **Brainstorm** (kiri): pemilihan 2–3 peneliti, 2–3 publikasi, atau dua
-  organisasi; bukti perbandingan; percakapan.
-- **Kanvas** (tengah): graf, pencarian judul dan nama di basis data, navigasi.
-- **Explore** (kanan): tanya-graf, kotak Cypher beserta penjelasan pola, 26 view
-  tersimpan, detail node, legenda, dan pewarnaan menurut kategori ASJC.
+- **Kiri**: ReCollabGraph-Compare (pemilihan 2–3 peneliti, 2–3 publikasi, atau
+  dua organisasi, lalu bukti perbandingan) dan ReCollabGraph-Brainstorm
+  (percakapan).
+- **Tengah**: kanvas graf, pencarian judul dan nama di basis data, navigasi.
+- **Kanan (Explore)**: ReCollabGraph-Query, kotak Cypher beserta penjelasan
+  pola, 26 view tersimpan, detail node, legenda, dan pewarnaan menurut
+  kategori ASJC.
 
 Panduan pemasangan di server ada di [DEPLOY.md](DEPLOY.md).
 
-## 8. Pengujian
+## 8. Pipeline
+
+Pipeline membangun lapisan semantik dan turunan di atas graf yang sudah berisi
+`Peneliti`, `Publikasi`, dan `MENULIS`. Skrip menulis ke ArcadeDB, sehingga
+akun di `.env` memerlukan hak tulis. Versi paket yang dipakai untuk graf dan
+makalah tercantum di `requirements_pipeline.txt` (Python 3.13.5, Apple M1
+8 GB, ArcadeDB 26.8.1).
+
+```bash
+.venv/bin/pip install -r requirements_pipeline.txt
+.venv/bin/python pipeline/topik_bertopic.py              # 1. Topik, MEMBAHAS
+.venv/bin/python pipeline/klasifikasi_asjc.py            # 2. Kategori ASJC, MASUK_KATEGORI
+.venv/bin/python pipeline/petakan_topik_ke_asjc.py       # 3. Topik -> 26 kategori induk
+.venv/bin/python pipeline/petakan_topik_ke_asjc4.py --sumber SOURCE_LIST.xlsx   # 4. Topik -> ASJC 4-digit
+.venv/bin/python pipeline/bangun_keahlian_arcadedb.py    # 5. BIDANG_KEAHLIAN, SEBIDANG
+.venv/bin/python pipeline/bangun_kolaborasi_arcadedb.py  # 6. KOLABORASI
+.venv/bin/python pipeline/bangun_vektor_abstrak.py       # 7. data/vektor_abstrak.npy
+```
+
+Fit ulang BERTopic pada korpus sekarang menghasilkan 86 topik, karena 81 topik
+di graf difit sebelum duplikat publikasi dilebur. Untuk memperoleh topik yang
+sama dengan makalah, langkah 1, 3, dan 4 diganti dengan:
+
+```bash
+.venv/bin/python pipeline/simpan_topik.py --pulihkan     # dari data/topik*.csv
+```
+
+Setiap skrip memiliki `--dry-run` atau mode uji kecuali langkah 5. Langkah 4
+memerlukan Scopus Source List (.xlsx) yang diunduh dari laman Scopus Elsevier.
+Koreksi manual di langkah 3 dan 4 merujuk `topik_id` dari satu kali fit
+BERTopic dan dilewati dengan peringatan bila topiknya berubah.
+
+## 9. Evaluasi
+
+`evaluation/` mereproduksi angka di makalah: statistik korpus, kualitas topik
+(diversity dan NPMI, dibandingkan dengan LDA), kalibrasi ambang dan AUC
+kemiripan, uji ReCollabGraph-Query (18 pertanyaan), dan uji
+ReCollabGraph-Brainstorm (12 pasangan UB × BRIN). Pemetaan setiap angka ke
+berkas hasilnya ada di [evaluation/README.md](evaluation/README.md).
+
+## 10. Pengujian
 
 ```bash
 .venv/bin/python scripts/ekspor_visual.py --periksa-view    # menjalankan 26 view
@@ -214,7 +274,7 @@ Panduan pemasangan di server ada di [DEPLOY.md](DEPLOY.md).
 Dua perintah terakhir memerlukan server yang sedang berjalan. Tidak ada uji
 yang memanggil model bahasa.
 
-## 9. Keterbatasan
+## 11. Keterbatasan
 
 - Skor pemetaan topik ke ASJC rata-rata 0,46 dan belum divalidasi oleh pakar.
 - Nama topik bercampur bahasa Indonesia dan Inggris sesuai bahasa abstraknya.

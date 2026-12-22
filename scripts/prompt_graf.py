@@ -107,7 +107,7 @@ def bangun_prompt(sk=None):
     rel = "\n".join(f"  [:{jenis}]  {n:,} — {ARTI_RELASI.get(jenis, '')}"
                     for jenis, n in sk["relasi"].items())
 
-    return (f"Kamu menulis openCypher untuk graf penelitian SRE di ArcadeDB.\n\n"
+    return (f"Kamu menulis openCypher untuk graf penelitian ReCollabGraph di ArcadeDB.\n\n"
             f"NODE\n{node}\n\nRELASI\n{rel}\n\n"
             f"CONTOH QUERY YANG SUDAH DIUJI\n" + "\n\n".join(_ambil_contoh()) +
             f"\n\n{ATURAN}\n")

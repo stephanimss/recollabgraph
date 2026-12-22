@@ -28,7 +28,7 @@ POTONG_JAWABAN_LAMA = 280
 _SESI = {}
 _KUNCI = threading.Lock()
 
-PROMPT = """You are a research-collaboration brainstorming partner inside SRE, a knowledge graph of researchers at BRIN (Indonesia's national research agency) and Universitas Brawijaya.
+PROMPT = """You are a research-collaboration brainstorming partner inside ReCollabGraph, a knowledge graph of researchers at BRIN (Indonesia's national research agency) and Universitas Brawijaya.
 
 RULES
 1. Work ONLY from the EVIDENCE block. It was computed from the graph. Do not add researchers, publications, numbers, institutions or facts that are not in it.
@@ -362,14 +362,17 @@ def _susun_pesan(sesi, teks_pengguna, pakai_abstrak):
     return pesan, n_huruf
 
 
-POLA_KURUNG = re.compile(r"\[([^\[\]]{1,40})\]")
+# Prompt meminta kurung siku [P1], tetapi model kadang menulis (P1, P3) atau
+# 【P1】. Ketiganya dihitung; kode di luar kurung diabaikan.
+POLA_KURUNG = re.compile(r"\[([^\[\]]{1,40})\]|\(([^()]{1,40})\)|【([^【】]{1,40})】")
 POLA_KODE = re.compile(r"\b([PRT])(\d{1,2})\b")
 
 
 def periksa_rujukan(jawaban, kode):
-    """Kode yang dikutip -> (dipakai, asing). Kode di luar kurung siku diabaikan."""
+    """Kode yang dikutip -> (dipakai, asing)."""
     dipakai, asing = [], []
-    for isi in POLA_KURUNG.findall(jawaban):
+    for grup in POLA_KURUNG.findall(jawaban):
+        isi = "".join(grup)
         for h, n in POLA_KODE.findall(isi):
             k = f"{h}{n}"
             (dipakai if k in kode else asing).append(k)

@@ -1,0 +1,19 @@
+no,language,question,check
+1,id,Berapa publikasi {researcher}?,publications_of_researcher
+2,id,Siapa saja peneliti di unit PTI?,researchers_in_pti
+3,id,Siapa pakar machine learning?,manual
+4,id,Siapa yang cocok diajak kerja sama oleh {researcher}?,manual
+5,id,Siapa kolaborator terbanyak {researcher}?,top_coauthor
+6,id,Topik apa yang naik sejak 2023?,manual
+7,id,Publikasi mana yang paling banyak disitasi?,most_cited
+8,id,Peneliti mana yang belum pernah kolaborasi sama sekali?,no_collaboration
+9,id,Jurnal apa yang dipakai peneliti PTI?,manual
+10,id,Peneliti PTI yang menulis tentang deep learning,manual
+11,id,Berapa peneliti internal seluruhnya?,internal_researchers
+12,id,Siapa yang menjembatani PTI dan SI?,manual
+13,en,How many publications does {researcher} have?,publications_of_researcher
+14,en,Who are the researchers in unit PTI?,researchers_in_pti
+15,en,Who are the machine learning experts?,manual
+16,en,Who would be a good collaboration partner for {researcher}?,manual
+17,en,Which publication is the most cited?,most_cited
+18,en,How many internal researchers are there?,internal_researchers

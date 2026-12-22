@@ -1,0 +1,45 @@
+{
+ "internal_pairs": 4560,
+ "coauthor_pairs": 638,
+ "similar_field_threshold_scan": {
+  "0.10": 3144,
+  "0.20": 1990,
+  "0.30": 1155,
+  "0.40": 652,
+  "0.50": 379
+ },
+ "threshold_030_percentile": 74.7,
+ "similar_colleagues_per_researcher_at_030": 24.1,
+ "calibration_random_publication_pairs": {
+  "pairs": 199979,
+  "median": -0.011,
+  "p99_moderate": 0.386,
+  "p999_strong": 0.569,
+  "random_matches_per_search_at_p99": 66
+ },
+ "raw_max_similarity_internal_pairs": {
+  "median": 0.706,
+  "share_above_060": 0.905
+ },
+ "auc": {
+  "raw": 0.716,
+  "centered": 0.761,
+  "positives": 638,
+  "negatives": 3922
+ },
+ "auc_ci95": {
+  "raw": [
+   0.693,
+   0.741
+  ],
+  "centered": [
+   0.74,
+   0.784
+  ],
+  "difference": [
+   0.033,
+   0.056
+  ]
+ },
+ "auc_topic_profile_circular_not_reported": 0.858
+}

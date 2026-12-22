@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>SRE — Research Graph</title>
+<title>ReCollabGraph — Research Collaboration Graph</title>
 <script src="https://unpkg.com/cytoscape@3.31.0/dist/cytoscape.min.js"></script>
 <script src="https://unpkg.com/layout-base@2.0.1/layout-base.js"></script>
 <script src="https://unpkg.com/cose-base@2.2.0/cose-base.js"></script>
@@ -344,7 +344,7 @@
 <body>
   <div id="bs">
     <div class="bs-kepala">
-      <b>Brainstorm</b><small class="bs-sub">compare, then discuss</small>
+      <b>ReCollabGraph-Compare</b>
       <span class="bs-kepala-kanan">
         <button id="bs-reset" title="Clear selections, evidence and conversation (the graph stays)">Reset</button>
         <button id="bs-lipat" title="Collapse / expand">&laquo;</button>
@@ -398,7 +398,7 @@
 
       <div id="bs-bukti"></div>
 
-      <h4>Conversation</h4>
+      <h4>ReCollabGraph-Brainstorm</h4>
       <div id="bs-sesi">Compare or summarize first. The AI only discusses what this
         panel shows.</div>
       <div id="bs-obrolan"></div>
@@ -437,7 +437,7 @@
     <div id="bantuan" hidden>
       <div class="bantuan-kartu">
         <div class="bantuan-kepala">
-          <h3>SRE &mdash; how to use this page</h3>
+          <h3>ReCollabGraph &mdash; how to use this page</h3>
           <button id="bantuan-tutup" title="Close (Esc)">&times;</button>
         </div>
         <p>Every answer here is computed from the graph. The Cypher query behind a
@@ -451,7 +451,7 @@
           <li><b>+</b> in search results and in a researcher's publication list</li>
         </ul>
 
-        <h4>Three Brainstorm modes</h4>
+        <h4>Three Compare modes</h4>
         <ul>
           <li><b>Compare researchers</b> &mdash; 2&ndash;3 researchers: shared topics,
             joint and similar publications, bridge researchers</li>
@@ -500,7 +500,7 @@
     <button id="sisi-lipat" title="Collapse / expand">&raquo;</button>
   </div>
   <div class="sisi-isi">
-    <h4 class="judul-bagian">Ask the graph</h4>
+    <h4 class="judul-bagian">ReCollabGraph-Query</h4>
     <div id="chat">
       <input id="tanya" placeholder="Ask in English or Indonesian… (Enter)" spellcheck="false">
       <button id="tanya-tombol" class="utama">Ask</button>
@@ -2714,9 +2714,11 @@ function bsGulirObrolan() {
 function bsFormatJawaban(teks, rujukan) {
   const peta = {};
   (rujukan || []).forEach(r => peta[r.kode] = r);
-  const kode = s2 => s2.replace(/\[([^\[\]]{1,40})\]/g, (utuh, isi) => {
+  // [P1] dan 【P1】 diganti chip; (P1, P3) tetap berkurung, kodenya saja yang jadi chip.
+  const kode = s2 => s2.replace(/\[([^\[\]]{1,40})\]|【([^【】]{1,40})】|\(([^()]{1,40})\)/g, (utuh, siku, lebar, biasa) => {
+    const isi = siku || lebar || biasa;
     if (!/\b[PRT]\d{1,2}\b/.test(isi)) return utuh;
-    return isi.replace(/\b([PRT])(\d{1,2})\b/g, (k) => {
+    const chip = isi.replace(/\b([PRT])(\d{1,2})\b/g, (k) => {
       const r = peta[k];
       if (!r) return `<span class="bs-kode asing" title="Not in the evidence">${k}</span>`;
       const judul = r.judul ? `${r.judul} (${r.tahun || ''})` : (r.nama || '');
@@ -2728,6 +2730,7 @@ function bsFormatJawaban(teks, rujukan) {
                  : `${judul}${r.id ? ' — click for details' : ''}`;
       return `<span class="${kelas}"${data} title="${lolos(kiat)}">${k}</span>`;
     });
+    return biasa ? `(${chip})` : chip;
   });
   const inline = t => kode(lolos(t))
     .replace(/`([^`]+)`/g, '<code>$1</code>')

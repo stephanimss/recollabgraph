@@ -1,0 +1,126 @@
+{
+ "nodes": 14852,
+ "relationships": 65913,
+ "nodes_by_label": {
+  "UnitKerja": 4,
+  "Kategori": 72,
+  "Venue": 4539,
+  "Topik": 81,
+  "Publikasi": 6607,
+  "Peneliti": 3547,
+  "Institusi": 2
+ },
+ "relationships_by_type": {
+  "MEMILIKI": 96,
+  "AFILIASI": 4,
+  "TERMASUK_DALAM": 162,
+  "MASUK_KATEGORI": 14666,
+  "MEMBAHAS": 6607,
+  "TERBIT_DI": 5911,
+  "SEBIDANG": 1155,
+  "BIDANG_KEAHLIAN": 6755,
+  "KOLABORASI": 14998,
+  "MENULIS": 14446,
+  "BERAFILIASI": 1113
+ },
+ "researchers_per_unit": {
+  "PRSDI": 58,
+  "PTI": 12,
+  "SI": 15,
+  "TI": 11
+ },
+ "publications": 6607,
+ "with_abstract": 6607,
+ "with_doi": 2107,
+ "years": {
+  "min": 1971,
+  "max": 2027,
+  "missing": 70,
+  "from_2010_to_2026": 6430,
+  "before_2010": 105,
+  "after_2026": 2
+ },
+ "abstract_language": {
+  "english": 3109,
+  "indonesian": 3491,
+  "other": 7
+ },
+ "publications_per_internal_researcher": {
+  "n": 96,
+  "min": 3,
+  "max": 361,
+  "median": 44.0
+ },
+ "topics_per_internal_researcher": {
+  "n": 96,
+  "min": 2,
+  "max": 64,
+  "median": 18.5
+ },
+ "topic_size": {
+  "n": 81,
+  "min": 16,
+  "max": 251,
+  "median": 65.0
+ },
+ "largest_topics": [
+  {
+   "keywords": "agriculture, pertanian, agricultural, cultivation",
+   "publications": 251
+  },
+  {
+   "keywords": "penerapan pembelajaran, problem learning, kelas eksperimen, siswa pembelajaran",
+   "publications": 193
+  },
+  {
+   "keywords": "media pembelajaran, pembelajaran berbasis, learning media, pembelajaran interaktif",
+   "publications": 169
+  },
+  {
+   "keywords": "evaluasi usability, pengguna aplikasi, aplikasi, usability aplikasi",
+   "publications": 157
+  }
+ ],
+ "topic_mean_similarity": 0.6920803995762068,
+ "asjc_mapping": {
+  "ASJC-4": {
+   "mean_score": 0.523335802469136,
+   "categories_used": 45,
+   "topics_below_030": 2
+  },
+  "ASJC": {
+   "mean_score": 0.4606691358024693,
+   "categories_used": 19,
+   "topics_below_030": 7
+  }
+ },
+ "asjc_largest_topics": [
+  {
+   "publications": 251,
+   "subject_area": "Agricultural and Biological Sciences",
+   "score": 0.6515
+  },
+  {
+   "publications": 193,
+   "subject_area": "Social Sciences",
+   "score": 0.3554
+  },
+  {
+   "publications": 169,
+   "subject_area": "Social Sciences",
+   "score": 0.4937
+  },
+  {
+   "publications": 157,
+   "subject_area": "Computer Science",
+   "score": 0.3933
+  }
+ ],
+ "internal_pairs": 4560,
+ "similar_field_pairs": 1155,
+ "coauthor_internal_pairs": 638,
+ "ub_brin_coauthor_pairs_by_brin_researcher": {
+  "BRIN-47": 10
+ },
+ "venues": 4539
+}

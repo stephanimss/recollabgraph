@@ -1,0 +1,9 @@
+no,judgment,reason
+3,correct,No topic is labelled machine learning; the answer widens to publication titles and finds 35 internal researchers (graph: 35).
+4,correct,Lists SIMILAR_FIELD colleagues who have not co-authored with the researcher; 12 rows match the graph.
+6,correct,Counts publications per topic from 2023 on versus before 2023 and keeps topics with more recent work; the criterion is reasonable but chosen by the model.
+9,partial,Venue nodes hold raw citation strings and the query stops at 300 rows; the answer covers one researcher's journals only.
+10,correct,One PTI researcher has one publication with deep learning in the title (graph: 1 researcher; 1 publication).
+12,partial,Returns 150 shared-topic rows but the answer names one researcher instead of aggregating bridges across the two units.
+15,correct,Same as question 3 in English; 35 researchers.
+16,correct,Same as question 4 in English; 12 colleagues.

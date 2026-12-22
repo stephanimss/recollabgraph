@@ -1,6 +1,6 @@
-# Repo ini hanya memuat berkas untuk MENJALANKAN SRE (daftar putih).
-# Semua yang lain -- pipeline, data mentah, cadangan, catatan internal,
-# .env -- tetap di komputer pengembang.
+# Daftar putih: hanya berkas untuk menjalankan aplikasi, membangun lapisan
+# turunan graf, dan mereproduksi evaluasi. Data mentah, cadangan, catatan
+# internal, dan .env tetap di komputer pengembang.
 
 /*
 !/.gitignore
@@ -8,6 +8,7 @@
 !/DEPLOY.md
 !/.env.example
 !/requirements_server.txt
+!/requirements_pipeline.txt
 
 !/visual/
 /visual/*
@@ -35,9 +36,15 @@
 !/scripts/lib/tanya_graf.py
 !/scripts/lib/llm.py
 
+!/pipeline/
+/pipeline/__pycache__/
+!/evaluation/
+/evaluation/__pycache__/
 !/data/
 /data/*
 !/data/vektor_abstrak.npy
+!/data/topik.csv
+!/data/topik_publikasi.csv
 !/data/vektor_abstrak.json
 
 __pycache__/
