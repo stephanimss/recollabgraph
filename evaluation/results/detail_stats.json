@@ -1,0 +1,76 @@
+{
+ "publications": 6607,
+ "doi_share": {
+  "with_doi": 2107,
+  "pct": 31.9
+ },
+ "years_2010_2026_share": {
+  "publications": 6430,
+  "pct": 97.3
+ },
+ "external_researchers": 3451,
+ "venue_citation_strings": {
+  "venues": 4539,
+  "citation_strings": 4163,
+  "pct": 91.7,
+  "rule": "name contains a year, a volume (issue), or a page range"
+ },
+ "largest_author_list": {
+  "authors": 201,
+  "pairs_if_counted": 20100,
+  "publications_over_20_authors": 6
+ },
+ "largest_topics_asjc": [
+  {
+   "keywords": "agriculture, pertanian, agricultural, cultivation",
+   "publications": 251,
+   "asjc": "Agricultural and Biological Sciences",
+   "score": 0.65
+  },
+  {
+   "keywords": "penerapan pembelajaran, problem learning, kelas eksperimen, siswa pembelajaran",
+   "publications": 193,
+   "asjc": "Social Sciences",
+   "score": 0.36
+  },
+  {
+   "keywords": "media pembelajaran, pembelajaran berbasis, learning media, pembelajaran interaktif",
+   "publications": 169,
+   "asjc": "Social Sciences",
+   "score": 0.49
+  },
+  {
+   "keywords": "evaluasi usability, pengguna aplikasi, aplikasi, usability aplikasi",
+   "publications": 157,
+   "asjc": "Computer Science",
+   "score": 0.39
+  }
+ ],
+ "asjc_manual_corrections": {
+  "corrected": 23,
+  "topics": 81,
+  "pct": 28.4,
+  "below_030": 7
+ },
+ "abstract_chunks": {
+  "words_per_chunk": 90,
+  "chunks": 19051,
+  "median_abstract_words": 200
+ },
+ "similar_field_share": {
+  "links": 1155,
+  "internal_pairs": 4560,
+  "pct": 25.3
+ },
+ "auc_difference": 0.045,
+ "initial_view": {
+  "researchers": 96,
+  "topics": 80,
+  "subject_areas": 18,
+  "work_units": 4,
+  "institutions": 2,
+  "nodes": 200,
+  "relationships": 2324
+ },
+ "query_prompt_tokens": 2191
+}

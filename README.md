@@ -259,8 +259,11 @@ BERTopic dan dilewati dengan peringatan bila topiknya berubah.
 `evaluation/` mereproduksi angka di makalah: statistik korpus, kualitas topik
 (diversity dan NPMI, dibandingkan dengan LDA), kalibrasi ambang dan AUC
 kemiripan, uji ReCollabGraph-Query (18 pertanyaan), dan uji
-ReCollabGraph-Brainstorm (12 pasangan UB × BRIN). Pemetaan setiap angka ke
-berkas hasilnya ada di [evaluation/README.md](evaluation/README.md).
+ReCollabGraph-Brainstorm (12 pasangan UB × BRIN), serta angka kecil di teks
+(persentase, ukuran tampilan awal, jumlah potongan abstrak, ukuran prompt).
+Pemetaan setiap angka ke berkas hasilnya ada di
+[evaluation/README.md](evaluation/README.md), termasuk beberapa angka riwayat
+pengembangan yang tidak bisa dihitung ulang.
 
 ## 10. Pengujian
 
@@ -280,7 +283,7 @@ yang memanggil model bahasa.
 - Nama topik bercampur bahasa Indonesia dan Inggris sesuai bahasa abstraknya.
 - Publikasi peneliti bernama umum dapat tercampur dengan karya orang lain;
   satu profil masih dalam verifikasi.
-- Sekitar 7% DOI tersimpan menunjuk karya lain, dan 91,5% node `Venue` berupa
+- Sekitar 7% DOI tersimpan menunjuk karya lain, dan 91,7% node `Venue` berupa
   string sitasi, sehingga data sitasi dan kuartil jurnal belum layak dipakai
   untuk klaim.
 - Tingkat *Via a bridge* masih longgar: hampir semua pasangan lintas institusi

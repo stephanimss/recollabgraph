@@ -9,12 +9,15 @@ Run from the repository root with ArcadeDB running:
     .venv/bin/python evaluation/corpus_stats.py
     .venv/bin/python evaluation/topic_eval.py
     .venv/bin/python evaluation/similarity_eval.py
+    .venv/bin/python evaluation/detail_stats.py        # after similarity_eval.py
     .venv/bin/python evaluation/brainstorm_eval.py     # server on port 8000, LLM key in .env
     .venv/bin/python evaluation/query_benchmark.py     # server on port 8000, LLM key in .env
 
 `topic_eval.py` reuses the stop-word list of the topic model, so it needs the
 pipeline dependencies (BERTopic, scikit-learn). The first three scripts are
 deterministic (fixed seeds); the last two call the LLM and vary between runs.
+`detail_stats.py` reads `similarity_eval.json`, imports the interface view and
+the Query prompt from `scripts/`, and counts prompt tokens with `tiktoken`.
 
 ## Where each number comes from
 
@@ -25,6 +28,14 @@ deterministic (fixed seeds); the last two call the LLM and vary between runs.
 | Data | years 2010 to 2026 for 6,430 publications; 70 without a year | corpus_stats.json | `years` |
 | Data | abstracts 52.8% Indonesian, 47.1% English | corpus_stats.json | `abstract_language` |
 | Data | 3 to 361 publications per researcher (median 44) | corpus_stats.json | `publications_per_internal_researcher` |
+| Data | 2,107 (31.9%) with a DOI; 6,430 (97.3%) from 2010 to 2026 | detail_stats.json | `doi_share`, `years_2010_2026_share` |
+| Data | 3,451 external researchers | detail_stats.json | `external_researchers` |
+| Data | venue names stored as citation strings | detail_stats.json | `venue_citation_strings` |
+| Data | largest author list and the pairs it would create | detail_stats.json | `largest_author_list` |
+| Topics | median abstract of 200 words, 19,051 chunks of 90 words | detail_stats.json | `abstract_chunks` |
+| Topics | mean publication-to-topic similarity 0.692 | corpus_stats.json | `topic_mean_similarity` |
+| Topics | Table 2: four largest topics with ASJC area and score | detail_stats.json | `largest_topics_asjc` |
+| Topics | 23 topics (28.4%) corrected manually, 7 below 0.30 | detail_stats.json | `asjc_manual_corrections` |
 | Topics | 81 topics, 16 to 251 publications (median 65) | corpus_stats.json, data/topik.csv | `topic_size`, `largest_topics` |
 | Topics | 2 to 64 topics per researcher (median 18.5) | corpus_stats.json | `topics_per_internal_researcher` |
 | Topics | ASJC mapping, mean score 0.461 (19 areas), 0.523 (45 fields) | corpus_stats.json | `asjc_mapping` |
@@ -34,6 +45,9 @@ deterministic (fixed seeds); the last two call the LLM and vary between runs.
 | Matching | thresholds 0.39 (moderate, p99) and 0.57 (strong, p99.9) | similarity_eval.json | `calibration_random_publication_pairs` |
 | Matching | raw cosine: random pairs median 0.71 | similarity_eval.json | `raw_max_similarity_internal_pairs` |
 | Matching | AUC 0.716 raw, 0.761 centered, difference CI [0.033, 0.056] | similarity_eval.json | `auc`, `auc_ci95` |
+| Matching | difference 0.045; SIMILAR_FIELD covers 25.3% of internal pairs | detail_stats.json | `auc_difference`, `similar_field_share` |
+| Interface | Figure 3: 200 nodes (96, 80, 18, 4, 2) and 2,324 relationships | detail_stats.json | `initial_view` |
+| Query | size of the Query prompt in tokens | detail_stats.json | `query_prompt_tokens` |
 | Matching | all 10 UB-BRIN co-author pairs run through one BRIN researcher | corpus_stats.json | `ub_brin_coauthor_pairs_by_brin_researcher` |
 | Query | 18 questions (12 Indonesian, 6 English): 10 checked automatically, 8 by review | query_benchmark.json, query_manual_review.csv | `summary`, `verdict` |
 | Brainstorm | 12 UB x BRIN pairs: evidence levels, cited codes, unknown codes | brainstorm_eval.json | `summary`, `pairs` |
@@ -51,3 +65,19 @@ deterministic (fixed seeds); the last two call the LLM and vary between runs.
   (UB-01, BRIN-01, ...), never by name or database ID.
 - ArcadeDB silently truncates results at 20,000 rows, so publications are read
   in pages and the count is checked.
+
+## Numbers from the development history
+
+The paper also reports a few numbers measured while the graph was being built.
+They describe decisions, not results, and cannot be recomputed from the current
+graph because the earlier data or settings no longer exist.
+
+| Paper | Number | Why it cannot be rerun |
+|---|---|---|
+| Topics | two unseeded fits gave 103 and 105 topics | seed fixed at 42 since then |
+| Topics | minimum topic size 30 gave 31 topics (about 214 publications each); size 10 gave 127 topics | calibration runs on the corpus before duplicates were merged |
+| Data | 67 duplicate researcher nodes and 42 duplicate publications merged | the merge removed the duplicates |
+| Data | 4 of a sample of 60 DOIs point to another work (about 7%) | manual Crossref check of a sample |
+| Data | a filter on the share of internal co-authors (median 51.9%) missed merged profiles; one profile at 36.6% | measured before the affected profiles were corrected |
+| Matching | 74.2% of internal pairs linked under an earlier rule (two shared topics) | rule replaced by topic-profile similarity |
+

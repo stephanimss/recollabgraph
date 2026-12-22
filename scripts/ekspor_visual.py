@@ -577,7 +577,7 @@ VIEW_EN = {
     "kolaborasi_lintas_institusi": ("Collaboration between two institutions",
                                     "Internal researchers from two institutions who have co-authored. As of 16 Sep 2026, UB-BRIN has only 10 pairs, all through one BRIN researcher (Rio Nurtantyana). Compare with 'Similar field but NOT yet co-authored'."),
     "venue_unit": ("Where one work unit publishes",
-                   "Map of publication venues (journals vs proceedings). Note: 91.5% of venue names are citation strings, not clean journal names."),
+                   "Map of publication venues (journals vs proceedings). Note: 91.7% of venue names are citation strings, not clean journal names."),
     "ontologi_penuh": ("Full ontology chain: researcher > publication > topic > category",
                        "The chain exactly as stored, with no shortcuts. LARGE: ~5,950 nodes and ~13,870 relations."),
     "author_network": ("Co-authorship network of internal researchers",
