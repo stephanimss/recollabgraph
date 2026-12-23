@@ -1,0 +1,33 @@
+{
+ "ub_brin_pairs": {
+  "pairs": 2204,
+  "without_shared_topic": 101,
+  "levels_without_shared_topic": {
+   "bridge": 101
+  },
+  "bridge_only_through_bridging_researcher": 54
+ },
+ "figure_4_pair": {
+  "researchers": [
+   "UB-10",
+   "BRIN-39"
+  ],
+  "level": "direct",
+  "joint_publications": 0,
+  "shared_topics": 9,
+  "similar_publication_pairs": 5,
+  "shared_categories": 4,
+  "best_similarity": 0.574
+ },
+ "machine_learning_search": {
+  "topic_labels": 0,
+  "titles": 42,
+  "internal_researchers_by_title": 35
+ },
+ "internal_coauthor_pairs": {
+  "pairs": 638,
+  "internal_pairs": 4560,
+  "pct": 14.0
+ },
+ "saved_queries": 26
+}

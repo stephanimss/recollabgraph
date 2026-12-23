@@ -181,8 +181,8 @@ Prasyarat: Python 3.10 atau lebih baru (diuji pada 3.13.5) dan akses ke
 ArcadeDB yang berisi graf.
 
 ```bash
-git clone https://github.com/stephanimss/sre.git
-cd sre
+git clone https://github.com/stephanimss/recollabgraph.git
+cd recollabgraph
 python3 -m venv .venv
 .venv/bin/pip install -r requirements_server.txt
 cp .env.example .env
