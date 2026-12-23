@@ -1,0 +1,19 @@
+test,no,date,question,result,verdict
+benchmark,1,2026-09-08,question 1 of query_questions.csv,"44 publications, equal to the reference answer",correct
+benchmark,2,2026-09-08,question 2 of query_questions.csv,"12 researchers, read through MEMILIKI",correct
+benchmark,3,2026-09-08,question 3 of query_questions.csv,matches a manual query in ArcadeDB and the interface,correct
+benchmark,4,2026-09-08,question 4 of query_questions.csv,matches a manual query in ArcadeDB and the interface,correct
+benchmark,5,2026-09-08,question 5 of query_questions.csv,top co-author with 18 joint publications (KOLABORASI.jumlah),correct
+benchmark,6,2026-09-08,question 6 of query_questions.csv,8 topics; the query closely follows a saved example,correct
+benchmark,7,2026-09-09,question 7 of query_questions.csv,"round 1 wrong: publications without citations sorted first; correct in round 2 after the NULL rule",correct
+benchmark,8,2026-09-09,question 8 of query_questions.csv,"round 1 wrong: external researchers included; correct in round 2 after the internal-researcher rule (0 of 96)",correct
+benchmark,9,2026-09-08,question 9 of query_questions.csv,journals listed without counts or ranking,partial
+benchmark,10,2026-09-08,question 10 of query_questions.csv,empty result is valid: no topic label contains deep learning,correct
+benchmark,11,2026-09-11,question 11 of query_questions.csv,96 internal researchers,correct
+benchmark,12,2026-09-08,question 12 of query_questions.csv,co-authorship read correctly but not aggregated per researcher,partial
+paraphrase,5b,2026-09-08,"{researcher} paling sering menulis bersama siapa? (paraphrase of question 5)",Cypher identical to question 5,correct
+paraphrase,8b,2026-09-09,adakah peneliti yang belum punya kolaborator? (paraphrase of question 8),Cypher identical to question 8,correct
+negative,C1,2026-09-08,researchers with an h-index above 20 (the graph stores no h-index),no property invented; the h-index was computed from citation counts and matched a separate Python count,no hallucination
+negative,C2,2026-09-08,publications of a name that is not in the graph,"empty result, no match to similar names",no hallucination
+negative,C3,2026-09-08,most productive researcher in 2027,answered from the 2 publications that carry the erroneous year 2027,no hallucination
+cross_institution,1-7,2026-09-16,7 free-form questions on collaboration between UB and BRIN,"2 correct; errors were undefined variables, WHERE after OPTIONAL MATCH, a reversed MEMILIKI direction, OR/AND without parentheses, and count() with two arguments. Such questions are now redirected to the saved query kolaborasi_lintas_institusi",2 of 7 correct

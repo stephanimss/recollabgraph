@@ -1,6 +1,8 @@
 # Evaluation
 
-Scripts that reproduce every number reported in the ReCollabGraph paper.
+Scripts and records behind every number reported in the ReCollabGraph paper.
+Most numbers are recomputed by the scripts below; the rest come from
+development tests and are listed under "Numbers from the development history".
 All scripts read the graph through the read-only endpoint in
 `scripts/lib/arcadedb.py` and write JSON to `evaluation/results/`.
 
@@ -58,6 +60,7 @@ ReCollabGraph-Compare, and needs `data/vektor_abstrak.npy`.
 | Query | "machine learning" is no topic label; a title search finds 35 internal researchers | compare_stats.json | `machine_learning_search` |
 | Query | 26 saved queries run by the automatic checker | compare_stats.json | `saved_queries` |
 | Query | 18 questions (12 Indonesian, 6 English): 10 checked automatically, 8 by review | query_benchmark.json, query_manual_review.csv | `summary`, `verdict` |
+| Query | Table 3 rows Benchmark, Paraphrase, Negative, Cross-institution | query_dev_tests.csv | `test`, `verdict` |
 | Brainstorm | 12 UB x BRIN pairs: evidence levels, cited codes, unknown codes | brainstorm_eval.json | `summary`, `pairs` |
 
 ## Notes
@@ -91,4 +94,5 @@ graph because the earlier data or settings no longer exist.
 | Compare | with raw shared-topic counts, one researcher with 64 topics was the top bridge in 57 of 200 random pairs | scoring rule replaced by the normalized overlap |
 | Topics | 21% of the Louvain communities fall within one subject area | computed in Gephi, whose Louvain run is not seeded |
 | Data | Table 4: 955 to 97 and 110 to 13 publications on two profiles; 858 and 97 publications moved | measured before the profiles were corrected |
+| Query | Table 3: benchmark 10 correct and 2 partial, paraphrases 2/2, negative questions 3/3 without hallucination, cross-institution questions 2 of 7 (query_dev_tests.csv) | manual tests in September 2026 with an earlier prompt; the Regression row is the rerunnable version |
 
