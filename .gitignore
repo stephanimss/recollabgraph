@@ -40,6 +40,12 @@
 /pipeline/__pycache__/
 !/evaluation/
 /evaluation/__pycache__/
+!/feeder/
+/feeder/log/
+/feeder/harvester/.env
+/feeder/harvester/data/*
+!/feeder/harvester/data/researchers.example.csv
+/feeder/harvester/src/*.egg-info/
 !/data/
 /data/*
 !/data/vektor_abstrak.npy

@@ -1,0 +1,16 @@
+httpx[http2]>=0.27
+tenacity>=8.2
+pydantic>=2.6
+python-dotenv>=1.0
+PyYAML>=6.0
+typer>=0.12
+rich>=13.7
+beautifulsoup4>=4.12
+lxml>=5.1
+# Opsional - hanya dibutuhkan bila sumber Google Scholar diaktifkan
+scholarly>=1.7 ; python_version >= "3.9"
+openpyxl>=3.1   # untuk import-excel
+
+# Opsional - hanya untuk fitur pencarian semantik (embed / find-expert)
+sentence-transformers>=2.2 ; python_version >= "3.9"
+chromadb>=0.4 ; python_version >= "3.9"

@@ -1,0 +1,126 @@
+# =====================================================================
+# SRE Harvester - konfigurasi utama
+# Ubah file ini, bukan kodenya.
+# =====================================================================
+
+paths:
+  researchers_csv: data/researchers.csv
+  database: data/sre.sqlite
+  output_dir: data/output
+  debug_dir: data/debug
+  chroma_dir: data/chroma_db
+
+semantic:
+  model: "paraphrase-multilingual-MiniLM-L12-v2"   # mendukung Indonesia + Inggris
+  collection: "papers"
+
+http:
+  timeout_connect: 10
+  timeout_read: 45          # dinaikkan: SINTA & Scopus kadang lambat
+  max_retries: 5
+  backoff_base: 2.0         # detik; 2, 4, 8, 16, 32
+  backoff_max: 120.0
+  respect_retry_after: true
+  max_retry_after: 300      # bila server minta tunggu > 5 menit, menyerah saja
+  user_agent: "SRE-Harvester/1.0 (riset akademik; kontak: {mailto})"
+  cache_enabled: true
+  cache_ttl_days: 14        # response sukses dipakai ulang selama 14 hari
+  circuit_breaker_threshold: 5   # sumber dimatikan setelah N kegagalan beruntun
+
+# Jatah request per detik untuk tiap host (token bucket).
+# Angka kecil = lebih lambat tapi jauh lebih aman dari blokir.
+rate_limits:
+  default: 1.0
+  "sinta.kemdiktisaintek.go.id": 0.5      # 1 request per 2 detik
+  "garuda.kemdiktisaintek.go.id": 0.5     # 1 request per 2 detik - halaman detail abstrak
+  "api.core.ac.uk": 0.1                   # 1 request per 10 detik - batas resmi endpoint /search (v3 docs); 0.3 masih kena 429
+  "doaj.org": 0.5                         # tidak ada batas resmi terdokumentasi - hati-hati saja
+  "api.elsevier.com": 3.0
+  "api.openalex.org": 3.0    # diturunkan dari 5.0 - sempat kena retry-after ekstrem (>1 jam) saat volume tinggi
+  "api.crossref.org": 5.0
+  "api.semanticscholar.org": 0.3          # diturunkan dari 0.7 - masih kena 429 di endpoint /paper/search
+  "scholar.google.com": 0.1               # 1 request per 10 detik
+
+sources:
+
+  sinta:
+    enabled: true
+    base_url: "https://sinta.kemdiktisaintek.go.id"
+    profile_path: "/authors/profile/{sinta_id}"
+    # Tab publikasi pada profil SINTA
+    views: ["scopus", "googlescholar", "wos", "garuda"]
+    max_pages: 50           # SINTA ~10 publikasi/halaman; 50 = 500 publikasi
+    # ---------------------------------------------------------------
+    # Selektor CSS. SINTA sesekali mengubah tampilan; kalau parsing
+    # menghasilkan 0 baris, perbarui di sini - jangan ubah kode.
+    # Verifikasi dengan: cli.py debug-fetch --url ... --save
+    # ---------------------------------------------------------------
+    selectors:
+      profile_name: "h3 a, .au-name, h3"
+      profile_affiliation: ".meta-profile a, .affil-name"
+      stat_blocks: ".stat-profile .pr-num, .stat-num"
+      publication_row: ".ar-list-item, .ar-item"
+      pub_title: ".ar-title a, .ar-title"
+      pub_link: ".ar-title a"
+      pub_meta: ".ar-meta a, .ar-meta"
+      pub_year: ".ar-year, .ar-pub"
+      pub_quartile: ".ar-quartile, .num-stat.quartile"
+      pagination_last: ".pagination .page-item:last-child a"
+
+  scholar:
+    enabled: true           # OFF secara default: sering diblokir
+    fill_publications: true # true = ambil publikasi juga (risiko blokir tinggi)
+    fetch_citations: true    # hanya ambil h-index / i10 / total sitasi
+    use_proxy: false         # JANGAN aktifkan: scholarly 1.7.11 kirim proxies= ke httpx>=0.26,
+                              # yang sudah ganti nama parameter itu jadi proxy= - selalu crash
+                              # ("Client.__init__() got an unexpected keyword argument 'proxies'").
+                              # Ini bug upstream scholarly, bukan pilihan gratis-vs-berbayar - proxy
+                              # BERBAYAR pun akan crash sama persis selama versi ini dipakai.
+    max_publications: 0     # 0 = tanpa batas (diteruskan ke publication_limit scholarly)
+
+  scopus:
+    enabled: true
+    base_url: "https://api.elsevier.com/content"
+    view: "COMPLETE"         # COMPLETE butuh langganan; fallback ke STANDARD
+    page_size: 25
+    max_results: 5000        # naikkan bila ada peneliti dengan >5000 karya (jarang)
+    warn_if_truncated: true  # peringatkan bila total di server > max_results
+
+  openalex:
+    enabled: true            # sangat dianjurkan: gratis & lengkap
+    base_url: "https://api.openalex.org"
+    page_size: 200
+    max_pages: 100           # 100 x 200 = 20.000 karya; pengaman anti-loop tak berujung
+
+  crossref:
+    enabled: true
+    base_url: "https://api.crossref.org"
+
+  semanticscholar:
+    enabled: true            # lapisan pengaya terakhir; matikan bila sering 429
+    base_url: "https://api.semanticscholar.org/graph/v1"
+    fields: "title,abstract,year,externalIds,venue,authors,tldr,referenceCount,citationCount,openAccessPdf"
+    batch_size: 100          # endpoint /paper/batch: 1 request untuk 100 DOI
+
+  core:
+    enabled: true             # CORE (core.ac.uk) - abstrak jurnal nasional
+    base_url: "https://api.core.ac.uk/v3"
+    min_similarity: 0.7      # ambang kecocokan judul agar tidak salah paper
+
+  doaj:
+    enabled: true             # DOAJ - jurnal open-access, gratis tanpa API key
+    base_url: "https://doaj.org/api"
+    min_similarity: 0.7
+
+enrich:
+  # Urutan pencarian abstrak. Berhenti pada sumber pertama yang berhasil.
+  # "core" dilewati sementara - backlog saat ini sudah pernah dicoba, tidak
+  # akan berubah hasilnya. Dikembalikan kalau ada publikasi baru lagi nanti.
+  abstract_chain: ["openalex", "crossref", "semanticscholar", "doaj", "garuda", "source_page"]
+  min_abstract_chars: 120    # di bawah ini dianggap terpotong, lanjut ke sumber berikutnya
+  fetch_topics: true         # ambil concepts/topics dari OpenAlex untuk Fingerprint
+
+dedup:
+  # Urutan kunci pencocokan publikasi antar sumber
+  keys: ["doi", "scopus_eid", "openalex_id", "title_year"]
+  title_similarity_threshold: 0.92

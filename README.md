@@ -170,10 +170,11 @@ yang dipilih oleh graf dikirim ke model. Sesi disimpan di memori server
 | `data/topik.csv`, `data/topik_publikasi.csv` | 81 topik yang dipakai makalah (kata kunci, pemetaan ASJC) dan topik setiap publikasi |
 | `pipeline/` | pembangun lapisan topik, ASJC, relasi turunan, dan vektor abstrak (bagian 8) |
 | `evaluation/` | skrip dan hasil yang mereproduksi angka di makalah (bagian 9) |
+| `feeder/` | harvester, penarik MySQL, pemuat data baru ke ArcadeDB, penempatan ke topik yang ada (bagian 8) |
 
-Penarikan data mentah dan pembersihan identitas peneliti tidak termasuk
-repositori ini karena memuat data pribadi; pipeline dimulai dari graf yang
-sudah berisi peneliti, publikasi, dan kepenulisan.
+Kode pengumpulan dan pemuatan data ada di `feeder/`. Data mentahnya (basis data
+harvester, ekspor MySQL, daftar peneliti beserta ID-nya) tidak termasuk repositori
+karena memuat data pribadi.
 
 ## 6. Instalasi
 
@@ -253,6 +254,10 @@ Setiap skrip memiliki `--dry-run` atau mode uji kecuali langkah 5. Langkah 4
 memerlukan Scopus Source List (.xlsx) yang diunduh dari laman Scopus Elsevier.
 Koreksi manual di langkah 3 dan 4 merujuk `topik_id` dari satu kali fit
 BERTopic dan dilewati dengan peringatan bila topiknya berubah.
+
+Untuk menambah publikasi atau dosen baru tanpa mengubah 81 topik, pakai
+`feeder/` (muat, tempatkan ke topik terdekat, bangun ulang lapisan turunan).
+Alurnya ada di `feeder/BACA.md`.
 
 ## 9. Evaluasi
 

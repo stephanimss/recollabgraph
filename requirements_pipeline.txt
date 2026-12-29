@@ -13,3 +13,5 @@ numpy==2.5.1
 pandas==3.0.5
 openpyxl==3.1.5
 tiktoken==0.13.0
+# feeder/tarik_mysql.py
+PyMySQL==1.2.0

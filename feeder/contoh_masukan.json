@@ -1,0 +1,17 @@
+[
+ {
+  "judul": "Contoh Judul Publikasi tentang Analisis Sentimen Ulasan Aplikasi",
+  "abstrak": "Abstrak lengkap publikasi. Penempatan topik memakai judul dan abstrak, jadi publikasi tanpa abstrak dimuat tetapi tidak diberi topik.",
+  "tahun": 2025,
+  "doi": "10.0000/contoh.2025.001",
+  "venue": "Nama Jurnal Contoh",
+  "issn": "0000-0000",
+  "tipe": "article",
+  "sitasi": 0,
+  "penulis": [
+   {"nama": "Nama Peneliti Internal", "local_id": "PTIUB001"},
+   {"nama": "Nama Penulis Eksternal", "affiliation": "National Research and Innovation Agency", "orcid": null, "scopus_id": null},
+   {"nama": "Penulis Lain", "affiliation": "Universitas Lain"}
+  ]
+ }
+]
